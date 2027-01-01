@@ -64,9 +64,9 @@
   position: relative;
   z-index: 2;
   display: grid;
-  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
   align-items: center;
-  gap: clamp(2.5rem, 5vw, 4.5rem);
+  gap: clamp(2rem, 3.8vw, 3.25rem);
 }
 
 .hero-copy {
@@ -326,6 +326,7 @@
 /* Interactive Dark Code Card */
 .code-card {
   width: 100%;
+  max-width: 720px;
   background-color: var(--color-surface-dark);
   border: 1px solid rgba(255, 255, 255, 0.12);
   box-shadow: var(--shadow-xl);
@@ -415,12 +416,12 @@
 }
 
 .code-body {
-  padding: 1.15rem 1.25rem;
+  padding: 1.15rem 1.2rem;
   min-height: 230px;
   max-height: 310px;
   overflow: auto;
   font-family: var(--font-mono);
-  font-size: 0.78rem;
+  font-size: 0.8rem;
   line-height: 1.7;
   color: #E2E8F0;
   background:
@@ -2443,7 +2444,7 @@
   }
 
   .hero-visual {
-    max-width: 580px;
+    max-width: 680px;
     padding-bottom: 0;
   }
 
