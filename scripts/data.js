@@ -465,10 +465,10 @@ window.PORTFOLIO_DATA = {
       id: "investing",
       category: "Finance · Markets",
       title: "Independent Investor",
-      role: "Prospective Quant Investor",
+      role: "Early Investor · Quantum Computing",
       period: "3-Year Track Record",
       summary:
-        "Generated over $8,000 in profit and achieved an 8× return on invested capital over 3 years while exploring options hedging and systematic, quantitative investing.",
+        "Generated over $8,000 in profit and achieved an 8× return on invested capital over 3 years as a prospective early investor focused on quantum computing and emerging technology.",
       highlight: "$8,000+ profit · 8× return in 3 years",
       icon: "award",
       size: "normal",
