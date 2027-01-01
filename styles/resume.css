@@ -1,0 +1,636 @@
+/* ==========================================================================
+   Printable Single-Page Résumé — US Letter (8.5in × 11in)
+   Calm, high-clarity hierarchy using Sora, DM Sans & IBM Plex Mono.
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  font-size: 16px;
+}
+
+body {
+  margin: 0;
+  font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  color: #1E293B;
+  background-color: #F6F9FC;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+ul {
+  margin: 0;
+}
+
+a {
+  color: #231E73;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+:focus-visible {
+  outline: 2px solid #231E73;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* ==========================================================================
+   Screen-Only Action Toolbar (Hidden in @media print)
+   ========================================================================== */
+
+.resume-toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  width: min(8.5in, calc(100% - 2rem));
+  margin: 1rem auto 0;
+  padding: 0.55rem 0.7rem;
+  background-color: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid #CBD5E1;
+  border-radius: 8px;
+  box-shadow:
+    0 10px 24px -10px rgba(10, 37, 64, 0.16),
+    0 2px 6px rgba(10, 37, 64, 0.06);
+}
+
+.r-toolbar-actions,
+.resume-toolbar-actions,
+.resume-toolbar-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.resume-toolbar a,
+.resume-toolbar button,
+.r-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.48rem 0.9rem;
+  border-radius: 6px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  border: 1px solid rgba(10, 37, 64, 0.18);
+  background-color: #1A2B40;
+  color: #FFFFFF;
+  text-decoration: none;
+  box-shadow: 0 2px 5px rgba(6, 21, 38, 0.18);
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease,
+    transform 150ms ease,
+    box-shadow 150ms ease;
+}
+
+.resume-toolbar a:hover,
+.resume-toolbar button:hover,
+.r-btn:hover {
+  background-color: #061526;
+  border-color: rgba(6, 21, 38, 0.36);
+  text-decoration: none;
+  transform: translateY(-1px);
+  box-shadow: 0 5px 12px rgba(6, 21, 38, 0.26);
+}
+
+.r-btn-primary,
+.r-btn--primary,
+.resume-toolbar button {
+  background-color: #231E73;
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+.r-btn-primary:hover,
+.r-btn--primary:hover,
+.resume-toolbar button:hover {
+  background-color: #141145;
+}
+
+.r-btn-dark,
+.r-btn--dark,
+.resume-toolbar a[download] {
+  background-color: #061526;
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+.r-btn-dark:hover,
+.r-btn--dark:hover,
+.resume-toolbar a[download]:hover {
+  background-color: #020810;
+}
+
+.r-btn-secondary,
+.r-btn--secondary {
+  background-color: #1A2B40;
+}
+
+/* ==========================================================================
+   US Letter Paper Sheet — Generous Whitespace & Calm Rhythm
+   ========================================================================== */
+
+.resume-page {
+  width: min(8.5in, calc(100% - 2rem));
+  min-height: 11in;
+  margin: 1.1rem auto 3rem;
+  padding: 0.5in 0.56in;
+  background-color: #FFFFFF;
+  border: 1px solid #E3E8EE;
+  border-radius: 6px;
+  box-shadow:
+    0 24px 48px -18px rgba(10, 37, 64, 0.16),
+    0 8px 18px -10px rgba(10, 37, 64, 0.08);
+  color: #1E293B;
+}
+
+/* ==========================================================================
+   Header
+   ========================================================================== */
+
+.r-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 10px;
+  border-bottom: 2px solid #231E73;
+}
+
+.r-header-main {
+  min-width: 0;
+}
+
+.r-name {
+  display: inline-block;
+  padding-bottom: 0.04em;
+  font-family: 'Sora', 'DM Sans', sans-serif;
+  font-size: 22pt;
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  color: #0A2540;
+  background: linear-gradient(120deg, #0A2540 0%, #231E73 68%, #0E6BA8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.r-tagline {
+  margin-top: 4px;
+  font-size: 9pt;
+  font-weight: 500;
+  color: #425466;
+  line-height: 1.35;
+}
+
+.r-contact {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 3px;
+  font-family: 'IBM Plex Mono', ui-monospace, monospace;
+  font-size: 7.7pt;
+  color: #425466;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+.r-contact a {
+  color: #231E73;
+  font-weight: 500;
+}
+
+.r-contact .r-sep {
+  display: none;
+}
+
+.r-sep {
+  color: #94A3B8;
+  margin-inline: 0.25rem;
+}
+
+/* ==========================================================================
+   Section Blocks
+   ========================================================================== */
+
+.r-section {
+  margin-top: 15px;
+}
+
+.r-section-title {
+  margin-bottom: 8px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid #DCE3EC;
+  font-family: 'Sora', 'DM Sans', sans-serif;
+  font-size: 8.6pt;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #231E73;
+  line-height: 1.2;
+}
+
+/* ==========================================================================
+   Entries (Experience & Projects)
+   ========================================================================== */
+
+.r-entry {
+  margin-bottom: 8.5px;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.r-entry:last-child {
+  margin-bottom: 0;
+}
+
+.r-entry-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.r-entry-title {
+  font-size: 9pt;
+  font-weight: 700;
+  color: #0A2540;
+  line-height: 1.28;
+}
+
+.r-entry-company,
+.r-entry-org {
+  font-weight: 500;
+  color: #334155;
+}
+
+.r-entry-meta {
+  font-family: 'IBM Plex Mono', ui-monospace, monospace;
+  font-size: 7.4pt;
+  font-weight: 500;
+  color: #64748B;
+  white-space: nowrap;
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.r-entry-meta a {
+  color: #231E73;
+  font-weight: 500;
+}
+
+.r-entry-sub,
+.r-project-tech {
+  margin: 1px 0 2px;
+  font-family: 'IBM Plex Mono', ui-monospace, monospace;
+  font-size: 7.2pt;
+  color: #64748B;
+  line-height: 1.32;
+}
+
+.r-entry-sub a {
+  color: #231E73;
+}
+
+.r-bullets {
+  margin-top: 2px;
+  padding-left: 14px;
+  list-style: disc;
+  font-size: 8.3pt;
+  line-height: 1.4;
+  color: #334155;
+}
+
+.r-bullets li {
+  margin-bottom: 2px;
+}
+
+.r-bullets li:last-child {
+  margin-bottom: 0;
+}
+
+.r-bullets strong {
+  color: #0A2540;
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   Compact 1-Line Activities List (Under Experience)
+   ========================================================================== */
+
+.r-compact-list {
+  display: flex;
+  flex-direction: column;
+  gap: 3.5px;
+  margin-top: 7px;
+  padding-top: 6px;
+  border-top: 1px dashed #E2E8F0;
+}
+
+.r-compact-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 8.1pt;
+  line-height: 1.35;
+  color: #1E293B;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.r-compact-row strong {
+  color: #0A2540;
+  font-weight: 700;
+}
+
+.r-compact-desc {
+  color: #475569;
+}
+
+.r-compact-meta {
+  font-family: 'IBM Plex Mono', ui-monospace, monospace;
+  font-size: 7.4pt;
+  font-weight: 500;
+  color: #64748B;
+  white-space: nowrap;
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================================================
+   Tools Used / Skills Grid
+   ========================================================================== */
+
+.r-skills-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5px 24px;
+  font-size: 8.1pt;
+  line-height: 1.4;
+}
+
+.r-skill-row {
+  display: block;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.r-skill-row strong,
+.r-skill-label {
+  color: #0A2540;
+  font-weight: 700;
+  margin-right: 0.35rem;
+}
+
+.r-skill-items {
+  color: #334155;
+}
+
+/* ==========================================================================
+   Awards & Two-Column Grid
+   ========================================================================== */
+
+.r-two-col {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px 22px;
+}
+
+.r-awards-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5px 22px;
+  padding-left: 0;
+  list-style: none;
+  font-size: 8.1pt;
+  line-height: 1.38;
+  color: #334155;
+}
+
+.r-awards-list li {
+  position: relative;
+  padding-left: 10px;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.r-awards-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.48em;
+  width: 4px;
+  height: 4px;
+  border-radius: 1px;
+  background-color: #231E73;
+}
+
+.r-awards-list strong {
+  color: #0A2540;
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   Academics Strip (3 Calm Balanced Cards)
+   ========================================================================== */
+
+.r-academics-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 2px;
+}
+
+.r-academic-card,
+.r-acad-item {
+  padding: 8px 11px;
+  border-radius: 5px;
+  background-color: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  border-left: 2.5px solid #231E73;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.r-academic-label,
+.r-acad-label {
+  font-family: 'IBM Plex Mono', ui-monospace, monospace;
+  font-size: 6.9pt;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #425466;
+}
+
+.r-academic-value,
+.r-acad-score {
+  margin-top: 2px;
+  font-family: 'Sora', 'DM Sans', sans-serif;
+  font-size: 12.2pt;
+  font-weight: 700;
+  line-height: 1.15;
+  color: #0A2540;
+  font-variant-numeric: tabular-nums;
+}
+
+.r-academic-value span,
+.r-acad-score span {
+  font-family: 'IBM Plex Mono', ui-monospace, monospace;
+  font-size: 7.6pt;
+  font-weight: 500;
+  color: #64748B;
+}
+
+.r-academic-detail,
+.r-acad-meta {
+  margin-top: 2px;
+  font-size: 7.2pt;
+  line-height: 1.28;
+  color: #475569;
+}
+
+/* ==========================================================================
+   Print Rules — Exact 1-Page US Letter Output
+   ========================================================================== */
+
+@media print {
+  @page {
+    size: letter;
+    margin: 0.44in 0.5in;
+  }
+
+  html,
+  body {
+    width: 100%;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #FFFFFF !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .resume-toolbar {
+    display: none !important;
+  }
+
+  .resume-page {
+    width: 100% !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+  }
+
+  /* Solid ATS-safe name color in exported PDFs */
+  .r-name {
+    background: none !important;
+    color: #0A2540 !important;
+    -webkit-text-fill-color: #0A2540 !important;
+  }
+
+  a {
+    color: #231E73 !important;
+    text-decoration: none !important;
+  }
+
+  .r-section {
+    margin-top: 14px;
+  }
+
+  .r-entry,
+  .r-compact-row,
+  .r-skill-row,
+  .r-awards-list li,
+  .r-academic-card,
+  .r-acad-item {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}
+
+/* ==========================================================================
+   Mobile Preview (< 640px)
+   ========================================================================== */
+
+@media (max-width: 640px) {
+  .resume-toolbar {
+    width: calc(100% - 1rem);
+    margin-top: 0.5rem;
+    padding: 0.5rem;
+    justify-content: center;
+  }
+
+  .resume-toolbar a,
+  .resume-toolbar button,
+  .r-btn {
+    padding: 0.45rem 0.72rem;
+    font-size: 0.75rem;
+  }
+
+  .resume-page {
+    width: calc(100% - 1rem);
+    min-height: 0;
+    margin: 0.65rem auto 2rem;
+    padding: 1.25rem 1.1rem;
+  }
+
+  .r-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.45rem;
+  }
+
+  .r-contact {
+    align-items: flex-start;
+    white-space: normal;
+  }
+
+  .r-entry-head,
+  .r-compact-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1px;
+  }
+
+  .r-entry-meta,
+  .r-compact-meta {
+    white-space: normal;
+  }
+
+  .r-skills-grid,
+  .r-two-col,
+  .r-awards-list,
+  .r-academics-row {
+    grid-template-columns: 1fr;
+  }
+}
