@@ -319,6 +319,11 @@
       ? safeUrl(profile.social.github)
       : "";
 
+    var heroGithubBtn = document.getElementById("hero-github-btn");
+    if (heroGithubBtn && githubUrl) {
+      heroGithubBtn.setAttribute("href", githubUrl);
+    }
+
     // Interactive Code Card with Tabs
     var tabsEl = document.getElementById("code-tabs");
     var contentEl = document.getElementById("code-content");
