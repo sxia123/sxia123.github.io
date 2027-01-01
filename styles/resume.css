@@ -1,6 +1,7 @@
 /* ==========================================================================
-   Printable Single-Page Résumé — US Letter (8.5in × 11in)
-   Calm, high-clarity hierarchy using Sora, DM Sans & IBM Plex Mono.
+   Formal Printable Single-Page Résumé — US Letter (8.5in × 11in)
+   Recruiter / professor-grade single-accent ATS hierarchy:
+   Sora (display/headings), DM Sans (body), IBM Plex Mono (dates/tech/meta).
    ========================================================================== */
 
 *,
@@ -153,14 +154,14 @@ a:hover {
 }
 
 /* ==========================================================================
-   US Letter Paper Sheet — Generous Whitespace & Calm Rhythm
+   US Letter Paper Sheet
    ========================================================================== */
 
 .resume-page {
   width: min(8.5in, calc(100% - 2rem));
   min-height: 11in;
-  margin: 1.1rem auto 3rem;
-  padding: 0.5in 0.56in;
+  margin: 1rem auto 3rem;
+  padding: 0.48in 0.54in;
   background-color: #FFFFFF;
   border: 1px solid #E3E8EE;
   border-radius: 6px;
@@ -179,7 +180,7 @@ a:hover {
   align-items: flex-end;
   justify-content: space-between;
   gap: 1rem;
-  padding-bottom: 10px;
+  padding-bottom: 9px;
   border-bottom: 2px solid #231E73;
 }
 
@@ -189,35 +190,31 @@ a:hover {
 
 .r-name {
   display: inline-block;
-  padding-bottom: 0.04em;
+  padding-bottom: 0.03em;
   font-family: 'Sora', 'DM Sans', sans-serif;
-  font-size: 22pt;
+  font-size: 21pt;
   font-weight: 700;
-  line-height: 1.05;
-  letter-spacing: -0.03em;
+  line-height: 1.06;
+  letter-spacing: -0.028em;
   color: #0A2540;
-  background: linear-gradient(120deg, #0A2540 0%, #231E73 68%, #0E6BA8 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
 }
 
 .r-tagline {
-  margin-top: 4px;
-  font-size: 9pt;
+  margin-top: 3px;
+  font-size: 8.75pt;
   font-weight: 500;
-  color: #425466;
-  line-height: 1.35;
+  color: #475569;
+  line-height: 1.32;
 }
 
 .r-contact {
   display: flex;
   flex-direction: column;
   align-items: flex-end;
-  gap: 3px;
+  gap: 2.5px;
   font-family: 'IBM Plex Mono', ui-monospace, monospace;
-  font-size: 7.7pt;
-  color: #425466;
+  font-size: 7.45pt;
+  color: #475569;
   line-height: 1.3;
   white-space: nowrap;
 }
@@ -233,7 +230,7 @@ a:hover {
 
 .r-sep {
   color: #94A3B8;
-  margin-inline: 0.25rem;
+  margin-inline: 0.28rem;
 }
 
 /* ==========================================================================
@@ -241,15 +238,15 @@ a:hover {
    ========================================================================== */
 
 .r-section {
-  margin-top: 15px;
+  margin-top: 13px;
 }
 
 .r-section-title {
-  margin-bottom: 8px;
-  padding-bottom: 4px;
-  border-bottom: 1px solid #DCE3EC;
+  margin-bottom: 6.5px;
+  padding-bottom: 3px;
+  border-bottom: 1px solid #CBD5E1;
   font-family: 'Sora', 'DM Sans', sans-serif;
-  font-size: 8.6pt;
+  font-size: 8.4pt;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.1em;
@@ -258,11 +255,45 @@ a:hover {
 }
 
 /* ==========================================================================
+   Education Block (Clean, Formal, ATS-Friendly — No Heavy Cards)
+   ========================================================================== */
+
+.r-edu-block {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.r-edu-metrics {
+  margin-top: 2.5px;
+  font-size: 8.15pt;
+  line-height: 1.38;
+  color: #334155;
+  font-variant-numeric: tabular-nums;
+}
+
+.r-edu-metrics strong {
+  color: #0A2540;
+  font-weight: 700;
+}
+
+.r-edu-coursework {
+  margin-top: 2px;
+  font-size: 8pt;
+  line-height: 1.36;
+  color: #475569;
+}
+
+.r-edu-coursework strong {
+  color: #0A2540;
+  font-weight: 600;
+}
+
+/* ==========================================================================
    Entries (Experience & Projects)
    ========================================================================== */
 
 .r-entry {
-  margin-bottom: 8.5px;
+  margin-bottom: 8px;
   break-inside: avoid;
   page-break-inside: avoid;
 }
@@ -279,7 +310,7 @@ a:hover {
 }
 
 .r-entry-title {
-  font-size: 9pt;
+  font-size: 8.85pt;
   font-weight: 700;
   color: #0A2540;
   line-height: 1.28;
@@ -293,7 +324,7 @@ a:hover {
 
 .r-entry-meta {
   font-family: 'IBM Plex Mono', ui-monospace, monospace;
-  font-size: 7.4pt;
+  font-size: 7.25pt;
   font-weight: 500;
   color: #64748B;
   white-space: nowrap;
@@ -310,9 +341,9 @@ a:hover {
 .r-project-tech {
   margin: 1px 0 2px;
   font-family: 'IBM Plex Mono', ui-monospace, monospace;
-  font-size: 7.2pt;
+  font-size: 7.15pt;
   color: #64748B;
-  line-height: 1.32;
+  line-height: 1.3;
 }
 
 .r-entry-sub a {
@@ -323,13 +354,13 @@ a:hover {
   margin-top: 2px;
   padding-left: 14px;
   list-style: disc;
-  font-size: 8.3pt;
-  line-height: 1.4;
+  font-size: 8.15pt;
+  line-height: 1.38;
   color: #334155;
 }
 
 .r-bullets li {
-  margin-bottom: 2px;
+  margin-bottom: 1.5px;
 }
 
 .r-bullets li:last-child {
@@ -342,59 +373,15 @@ a:hover {
 }
 
 /* ==========================================================================
-   Compact 1-Line Activities List (Under Experience)
-   ========================================================================== */
-
-.r-compact-list {
-  display: flex;
-  flex-direction: column;
-  gap: 3.5px;
-  margin-top: 7px;
-  padding-top: 6px;
-  border-top: 1px dashed #E2E8F0;
-}
-
-.r-compact-row {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 12px;
-  font-size: 8.1pt;
-  line-height: 1.35;
-  color: #1E293B;
-  break-inside: avoid;
-  page-break-inside: avoid;
-}
-
-.r-compact-row strong {
-  color: #0A2540;
-  font-weight: 700;
-}
-
-.r-compact-desc {
-  color: #475569;
-}
-
-.r-compact-meta {
-  font-family: 'IBM Plex Mono', ui-monospace, monospace;
-  font-size: 7.4pt;
-  font-weight: 500;
-  color: #64748B;
-  white-space: nowrap;
-  flex-shrink: 0;
-  font-variant-numeric: tabular-nums;
-}
-
-/* ==========================================================================
-   Tools Used / Skills Grid
+   Technical Skills Grid (2 Columns, Inline Labels)
    ========================================================================== */
 
 .r-skills-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 5px 24px;
-  font-size: 8.1pt;
-  line-height: 1.4;
+  gap: 4.5px 22px;
+  font-size: 8.05pt;
+  line-height: 1.38;
 }
 
 .r-skill-row {
@@ -415,26 +402,26 @@ a:hover {
 }
 
 /* ==========================================================================
-   Awards & Two-Column Grid
+   Honors & Activities (2-Column Compact Bullets)
    ========================================================================== */
 
-.r-two-col {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 6px 22px;
+.r-honors-grid {
+  display: block;
 }
 
+.r-honors-list,
 .r-awards-list {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 5px 22px;
+  gap: 4.5px 22px;
   padding-left: 0;
   list-style: none;
-  font-size: 8.1pt;
-  line-height: 1.38;
+  font-size: 8.05pt;
+  line-height: 1.36;
   color: #334155;
 }
 
+.r-honors-list li,
 .r-awards-list li {
   position: relative;
   padding-left: 10px;
@@ -442,6 +429,7 @@ a:hover {
   page-break-inside: avoid;
 }
 
+.r-honors-list li::before,
 .r-awards-list li::before {
   content: "";
   position: absolute;
@@ -453,68 +441,10 @@ a:hover {
   background-color: #231E73;
 }
 
+.r-honors-list strong,
 .r-awards-list strong {
   color: #0A2540;
   font-weight: 700;
-}
-
-/* ==========================================================================
-   Academics Strip (3 Calm Balanced Cards)
-   ========================================================================== */
-
-.r-academics-row {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
-  margin-top: 2px;
-}
-
-.r-academic-card,
-.r-acad-item {
-  padding: 8px 11px;
-  border-radius: 5px;
-  background-color: #F8FAFC;
-  border: 1px solid #E2E8F0;
-  border-left: 2.5px solid #231E73;
-  break-inside: avoid;
-  page-break-inside: avoid;
-}
-
-.r-academic-label,
-.r-acad-label {
-  font-family: 'IBM Plex Mono', ui-monospace, monospace;
-  font-size: 6.9pt;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: #425466;
-}
-
-.r-academic-value,
-.r-acad-score {
-  margin-top: 2px;
-  font-family: 'Sora', 'DM Sans', sans-serif;
-  font-size: 12.2pt;
-  font-weight: 700;
-  line-height: 1.15;
-  color: #0A2540;
-  font-variant-numeric: tabular-nums;
-}
-
-.r-academic-value span,
-.r-acad-score span {
-  font-family: 'IBM Plex Mono', ui-monospace, monospace;
-  font-size: 7.6pt;
-  font-weight: 500;
-  color: #64748B;
-}
-
-.r-academic-detail,
-.r-acad-meta {
-  margin-top: 2px;
-  font-size: 7.2pt;
-  line-height: 1.28;
-  color: #475569;
 }
 
 /* ==========================================================================
@@ -524,7 +454,7 @@ a:hover {
 @media print {
   @page {
     size: letter;
-    margin: 0.44in 0.5in;
+    margin: 0.42in 0.5in;
   }
 
   html,
@@ -551,10 +481,9 @@ a:hover {
     box-shadow: none !important;
   }
 
-  /* Solid ATS-safe name color in exported PDFs */
   .r-name {
-    background: none !important;
     color: #0A2540 !important;
+    background: none !important;
     -webkit-text-fill-color: #0A2540 !important;
   }
 
@@ -564,15 +493,15 @@ a:hover {
   }
 
   .r-section {
-    margin-top: 14px;
+    margin-top: 12px;
   }
 
+  .r-edu-block,
   .r-entry,
-  .r-compact-row,
   .r-skill-row,
-  .r-awards-list li,
-  .r-academic-card,
-  .r-acad-item {
+  .r-honors-grid > *,
+  .r-honors-list li,
+  .r-awards-list li {
     break-inside: avoid;
     page-break-inside: avoid;
   }
@@ -615,22 +544,20 @@ a:hover {
     white-space: normal;
   }
 
-  .r-entry-head,
-  .r-compact-row {
+  .r-entry-head {
     flex-direction: column;
     align-items: flex-start;
     gap: 1px;
   }
 
-  .r-entry-meta,
-  .r-compact-meta {
+  .r-entry-meta {
     white-space: normal;
   }
 
   .r-skills-grid,
-  .r-two-col,
-  .r-awards-list,
-  .r-academics-row {
+  .r-honors-grid,
+  .r-honors-list,
+  .r-awards-list {
     grid-template-columns: 1fr;
   }
 }
